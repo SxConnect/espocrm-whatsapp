@@ -1,0 +1,11 @@
+{
+    "entity": true,
+    "layouts": true,
+    "tab": true,
+    "acl": true,
+    "customizable": true,
+    "stream": true,
+    "importable": false,
+    "notifications": false,
+    "object": true
+}

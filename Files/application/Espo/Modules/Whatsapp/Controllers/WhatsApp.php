@@ -3,20 +3,18 @@ namespace Espo\Modules\Whatsapp\Controllers;
 
 use Espo\Core\Api\Request;
 use Espo\Core\Api\Response;
-use Espo\Core\Controllers\RecordBase;
 use Espo\Core\ORM\EntityManager;
 use Espo\Core\Utils\Config;
-use Espo\Modules\Whatsapp\Services\WhatsApp;
+use Espo\Entities\User;
+use Espo\Modules\Whatsapp\Services\WhatsApp as WhatsAppService;
 
-class WhatsApp extends RecordBase
+class WhatsApp
 {
     public function __construct(
+        private User $user,
         private EntityManager $entityManager,
-        private Config $config,
-        private WhatsApp $whatsAppService
-    ) {
-        parent::__construct($entityManager);
-    }
+        private Config $config
+    ) {}
 
     public function getActionWebhook(Request $request, Response $response): void
     {
@@ -25,7 +23,8 @@ class WhatsApp extends RecordBase
 
     public function postActionWebhook(Request $request, Response $response): void
     {
-        $payload = $request->getParsedBody() ?? [];
+        $raw = $request->getParsedBody();
+        $payload = is_array($raw) ? $raw : (array) $raw;
 
         $event = $payload['event'] ?? '';
         if ($event !== 'message') {
@@ -37,7 +36,6 @@ class WhatsApp extends RecordBase
         $chat = $payload['chat'] ?? '';
         $text = $payload['text'] ?? '';
         $isFromMe = !empty($payload['isFromMe']);
-        $session = $payload['session'] ?? '';
 
         if ($from === '' && $chat === '') {
             $response->writeBody(json_encode(['received' => true]));
@@ -48,7 +46,8 @@ class WhatsApp extends RecordBase
         $direction = $isFromMe ? 'outgoing' : 'incoming';
         $defaultUserId = $this->config->get('plugawapiDefaultAssignedUserId');
 
-        $this->whatsAppService->createMessage($phone, $text, $chat, $direction, $defaultUserId ?: null);
+        $service = new WhatsAppService($this->entityManager, $this->config);
+        $service->createMessage($phone, $text, $chat, $direction, $defaultUserId ?: null);
 
         $response->writeBody(json_encode(['received' => true]));
     }

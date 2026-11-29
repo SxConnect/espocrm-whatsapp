@@ -1,0 +1,10 @@
+{
+  "name": "WhatsApp Integration",
+  "version": "1.0.0",
+  "author": "Palmaris Soluções",
+  "description": "Integração do WhatsApp ao EspoCRM com atendimento multiusuário por setor/tag.",
+  "url": "https://github.com/SxConnect/espocrm-whatsapp",
+  "license": "MIT",
+  "php": ">=8.1",
+  "espocrm": ">=8.0"
+}

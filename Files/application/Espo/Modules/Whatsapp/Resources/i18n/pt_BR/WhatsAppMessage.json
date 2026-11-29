@@ -1,0 +1,17 @@
+{
+  "entityNames": {
+    "WhatsAppMessage": "Mensagem WhatsApp"
+  },
+  "fieldLabels": {
+    "WhatsAppMessage": {
+      "name": "Nome",
+      "phoneNumber": "Telefone",
+      "messageText": "Mensagem",
+      "direction": "Direção",
+      "waMessageId": "ID WhatsApp",
+      "status": "Status",
+      "contact": "Contato",
+      "assignedUser": "Responsável"
+    }
+  }
+}

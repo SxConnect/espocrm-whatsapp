@@ -1,0 +1,17 @@
+{
+    "controller": "controllers/record",
+    "views": {
+        "detail": "views/record/detail",
+        "edit": "views/record/edit",
+        "list": "views/record/list"
+    },
+    "recordViews": {
+        "detail": "views/record/detail",
+        "edit": "views/record/edit",
+        "editQuick": "views/record/edit-small",
+        "detailSmall": "views/record/detail-small"
+    },
+    "modalViews": {
+        "edit": "views/record/modals/edit"
+    }
+}

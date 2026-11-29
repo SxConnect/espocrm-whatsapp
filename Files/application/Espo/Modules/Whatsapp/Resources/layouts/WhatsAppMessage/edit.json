@@ -1,0 +1,11 @@
+[
+    {
+        "label": "Overview",
+        "rows": [
+            [{"name": "phoneNumber"}, {"name": "direction"}],
+            [{"name": "messageText", "fullWidth": true}],
+            [{"name": "status"}, {"name": "assignedUser"}],
+            [{"name": "contact"}, {"name": "createdAt"}]
+        ]
+    }
+]

@@ -3,6 +3,7 @@
     "layouts": true,
     "tab": true,
     "acl": true,
+    "module": "Whatsapp",
     "customizable": true,
     "stream": true,
     "importable": false,

@@ -1,8 +1,7 @@
 {
   "fields": {
     "name": {
-      "type": "varchar",
-      "required": true
+      "type": "varchar"
     },
     "phoneNumber": {
       "type": "varchar",

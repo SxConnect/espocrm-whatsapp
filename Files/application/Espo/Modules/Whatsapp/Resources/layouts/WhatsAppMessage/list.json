@@ -1,0 +1,26 @@
+[
+    {
+        "name": "phoneNumber",
+        "width": 20
+    },
+    {
+        "name": "messageText",
+        "width": 40
+    },
+    {
+        "name": "direction",
+        "width": 10
+    },
+    {
+        "name": "status",
+        "width": 10
+    },
+    {
+        "name": "assignedUser",
+        "width": 15
+    },
+    {
+        "name": "createdAt",
+        "width": 15
+    }
+]

@@ -2,7 +2,7 @@
     "entity": true,
     "layouts": true,
     "tab": true,
-    "acl": true,
+    "acl": false,
     "module": "Whatsapp",
     "customizable": true,
     "stream": true,

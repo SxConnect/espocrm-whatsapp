@@ -20,41 +20,35 @@ class WhatsApp extends RecordBase
 
     public function getActionWebhook(Request $request, Response $response): void
     {
-        $mode = $request->getQueryParam('hub_mode') ?? $request->getQueryParam('hub.mode');
-        $token = $request->getQueryParam('hub_verify_token') ?? $request->getQueryParam('hub.verify_token');
-        $challenge = $request->getQueryParam('hub_challenge') ?? $request->getQueryParam('hub.challenge');
-
-        $verifyToken = $this->config->get('whatsappVerifyToken');
-
-        if ($mode === 'subscribe' && $token === $verifyToken && $challenge) {
-            $response->writeBody($challenge);
-            return;
-        }
-
-        $response->setStatus(403);
-        $response->writeBody('Forbidden');
+        $response->writeBody(json_encode(['status' => 'ok']));
     }
 
     public function postActionWebhook(Request $request, Response $response): void
     {
         $payload = $request->getParsedBody() ?? [];
 
-        $defaultUserId = $this->config->get('whatsappDefaultAssignedUserId');
-
-        foreach ($payload['entry'] ?? [] as $entry) {
-            foreach ($entry['changes'] ?? [] as $change) {
-                $value = $change['value'] ?? [];
-                foreach ($value['messages'] ?? [] as $msg) {
-                    $from = $msg['from'] ?? '';
-                    $text = $msg['text']['body'] ?? ($msg['button']['text'] ?? '');
-                    $waId = $msg['id'] ?? '';
-                    if ($from === '') {
-                        continue;
-                    }
-                    $this->whatsAppService->createIncomingMessage($from, $text, $waId, $defaultUserId ?: null);
-                }
-            }
+        $event = $payload['event'] ?? '';
+        if ($event !== 'message') {
+            $response->writeBody(json_encode(['received' => true]));
+            return;
         }
+
+        $from = $payload['from'] ?? '';
+        $chat = $payload['chat'] ?? '';
+        $text = $payload['text'] ?? '';
+        $isFromMe = !empty($payload['isFromMe']);
+        $session = $payload['session'] ?? '';
+
+        if ($from === '' && $chat === '') {
+            $response->writeBody(json_encode(['received' => true]));
+            return;
+        }
+
+        $phone = $from !== '' ? $from : $chat;
+        $direction = $isFromMe ? 'outgoing' : 'incoming';
+        $defaultUserId = $this->config->get('plugawapiDefaultAssignedUserId');
+
+        $this->whatsAppService->createMessage($phone, $text, $chat, $direction, $defaultUserId ?: null);
 
         $response->writeBody(json_encode(['received' => true]));
     }

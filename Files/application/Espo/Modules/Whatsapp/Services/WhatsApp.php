@@ -12,14 +12,14 @@ class WhatsApp
         private Config $config
     ) {}
 
-    public function createIncomingMessage(string $phone, string $text, string $waMessageId, ?string $assignedUserId): WhatsAppMessage
+    public function createMessage(string $phone, string $text, string $chatJid, string $direction, ?string $assignedUserId): WhatsAppMessage
     {
         $msg = $this->entityManager->getNewEntity('WhatsAppMessage');
         $msg->set('phoneNumber', $phone);
         $msg->set('messageText', $text);
-        $msg->set('direction', 'incoming');
-        $msg->set('waMessageId', $waMessageId);
-        $msg->set('status', 'received');
+        $msg->set('direction', $direction);
+        $msg->set('waMessageId', $chatJid);
+        $msg->set('status', $direction === 'incoming' ? 'received' : 'sent');
         if ($assignedUserId) {
             $msg->set('assignedUserId', $assignedUserId);
         }
@@ -29,29 +29,21 @@ class WhatsApp
 
     public function sendText(string $to, string $text): bool
     {
-        $phoneNumberId = $this->config->get('whatsappPhoneNumberId');
-        $accessToken = $this->config->get('whatsappAccessToken');
+        $baseUrl = rtrim((string) $this->config->get('plugawapiBaseUrl'), '/');
+        $sessionId = $this->config->get('plugawapiSessionId');
 
-        if (!$phoneNumberId || !$accessToken) {
+        if (!$baseUrl || !$sessionId) {
             return false;
         }
 
-        $url = 'https://graph.facebook.com/v20.0/' . $phoneNumberId . '/messages';
-        $body = json_encode([
-            'messaging_product' => 'whatsapp',
-            'to' => $to,
-            'type' => 'text',
-            'text' => ['body' => $text],
-        ]);
+        $url = $baseUrl . '/api/sessions/' . $sessionId . '/messages';
+        $body = json_encode(['to' => $to, 'message' => $text]);
 
         $ch = curl_init($url);
         curl_setopt($ch, CURLOPT_POST, true);
         curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-        curl_setopt($ch, CURLOPT_HTTPHEADER, [
-            'Content-Type: application/json',
-            'Authorization: Bearer ' . $accessToken,
-        ]);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, ['Content-Type: application/json']);
         $result = curl_exec($ch);
         $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_close($ch);

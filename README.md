@@ -22,22 +22,31 @@ manifest.json   -> manifesto da extensão
 2. No EspoCRM: Administração → Extensões → Instalar (upload do .zip).
 3. Reconstrua (Rebuild) se solicitado.
 
-## Configuração do WhatsApp Business API (Cloud API)
+## Configuração do PlugaWAPI (WhatsApp não oficial)
 
-Adicione as chaves abaixo em `data/config-internal.php` do EspoCRM:
+O PlugaWAPI é um gateway WhatsApp self-hosted (Go) que pareia por QR Code e suporta
+mensagens de texto/mídia, grupos, contatos e webhooks.
+
+1. Rode o PlugaWAPI (ex.: `go run ./cmd/server -addr :8080`) e pareie a conta pelo QR Code.
+2. Anote o `session id` retornado/criado.
+3. Adicione em `data/config-internal.php` do EspoCRM:
 
 ```php
-'whatsappPhoneNumberId' => 'SEU_PHONE_NUMBER_ID',
-'whatsappAccessToken' => 'SEU_ACCESS_TOKEN',
-'whatsappVerifyToken' => 'TOKEN_DE_VERIFICACAO_WEBHOOK',
-'whatsappDefaultAssignedUserId' => 'ID_DO_USUARIO_RESPONSAVEL',
+'plugawapiBaseUrl' => 'http://localhost:8080',
+'plugawapiSessionId' => 'SEU_SESSION_ID',
+'plugawapiDefaultAssignedUserId' => 'ID_DO_USUARIO_RESPONSAVEL',
 ```
 
-No Meta Developer Portal, configure o webhook para:
+4. Registre o webhook no PlugaWAPI apontando para o EspoCRM:
+
+```bash
+curl -X POST http://localhost:8080/api/webhook -H 'Content-Type: application/json' \
+  -d '{"url":"https://seu-dominio-espocrm/api/v1/WhatsApp/action/webhook"}'
 ```
-https://seu-dominio/api/v1/WhatsApp/action/webhook
-```
-com o Verify Token acima. O endpoint responde ao desafio (GET) e recebe mensagens (POST).
+
+Ou defina a env `PLUGAWAPI_WEBHOOK_URL` no PlugaWAPI.
+
+Mensagens recebidas viram registros `WhatsAppMessage` no EspoCRM; envio via `WhatsApp::sendText()`.
 
 ## Configuração do webhook
 

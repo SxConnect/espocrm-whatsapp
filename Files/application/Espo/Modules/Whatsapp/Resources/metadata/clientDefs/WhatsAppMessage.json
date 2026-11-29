@@ -13,5 +13,6 @@
     },
     "modalViews": {
         "edit": "views/record/modals/edit"
-    }
+    },
+    "iconClass": "fab fa-whatsapp"
 }

@@ -22,6 +22,23 @@ manifest.json   -> manifesto da extensão
 2. No EspoCRM: Administração → Extensões → Instalar (upload do .zip).
 3. Reconstrua (Rebuild) se solicitado.
 
+## Configuração do WhatsApp Business API (Cloud API)
+
+Adicione as chaves abaixo em `data/config-internal.php` do EspoCRM:
+
+```php
+'whatsappPhoneNumberId' => 'SEU_PHONE_NUMBER_ID',
+'whatsappAccessToken' => 'SEU_ACCESS_TOKEN',
+'whatsappVerifyToken' => 'TOKEN_DE_VERIFICACAO_WEBHOOK',
+'whatsappDefaultAssignedUserId' => 'ID_DO_USUARIO_RESPONSAVEL',
+```
+
+No Meta Developer Portal, configure o webhook para:
+```
+https://seu-dominio/api/v1/WhatsApp/action/webhook
+```
+com o Verify Token acima. O endpoint responde ao desafio (GET) e recebe mensagens (POST).
+
 ## Configuração do webhook
 
 Aponte o provedor de WhatsApp para:

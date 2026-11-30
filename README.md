@@ -64,3 +64,19 @@ https://seu-dominio/api/v1/WhatsApp/action/webhook
 ## Desenvolvimento
 
 Este repositório mantém a extensão. Para publicar nova versão, incremente `version` no `manifest.json` e gere o .zip.
+
+## Painel de Chat Nativo (fase 2)
+
+O plugin inclui a estrutura base do painel de chat nativo:
+
+- `client/modules/whatsapp/src/views/chat.js` — view (source)
+- `client/modules/whatsapp/res/templates/chat.tpl` — template
+- `client/modules/whatsapp/css/chat.css` — estilos
+- `client/modules/whatsapp/views/chat.js` — view transpilada (AMD)
+
+Para ativar no EspoCRM:
+1. Copie `client/modules/whatsapp/` para `client/modules/whatsapp/` na instalação do EspoCRM.
+2. Registre a view no clientDefs (ex.: `"chatView": "whatsapp:views/chat"`).
+3. (Opcional) Recompile o client com `npm run transpile` se modificar o source.
+
+O painel embute o PlugaWAPI em um iframe, fornecendo chat, contatos e histórico dentro do EspoCRM.

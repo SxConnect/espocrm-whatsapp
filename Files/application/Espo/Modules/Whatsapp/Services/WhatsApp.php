@@ -15,6 +15,7 @@ class WhatsApp
     public function createMessage(string $phone, string $text, string $chatJid, string $direction, ?string $assignedUserId): WhatsAppMessage
     {
         $msg = $this->entityManager->getNewEntity('WhatsAppMessage');
+        $msg->set('name', $phone);
         $msg->set('phoneNumber', $phone);
         $msg->set('messageText', $text);
         $msg->set('direction', $direction);

@@ -14,8 +14,21 @@ class WhatsApp
 
     public function createMessage(string $phone, string $text, string $chatJid, string $direction, ?string $assignedUserId): WhatsAppMessage
     {
+        $displayName = $phone;
+
+        // Try to find a contact by phone number (strip JID suffix)
+        $cleanPhone = preg_replace('/@.*$/', '', $phone);
+        if ($cleanPhone !== '' && ctype_digit(str_replace('+', '', $cleanPhone))) {
+            $contact = $this->entityManager->getRDBRepositoryByClass(\Espo\Entities\Contact::class)
+                ->where(['phoneNumber' => $cleanPhone])
+                ->findOne();
+            if ($contact) {
+                $displayName = $contact->get('name') ?: $cleanPhone;
+            }
+        }
+
         $msg = $this->entityManager->getNewEntity('WhatsAppMessage');
-        $msg->set('name', $phone);
+        $msg->set('name', $displayName);
         $msg->set('phoneNumber', $phone);
         $msg->set('messageText', $text);
         $msg->set('direction', $direction);

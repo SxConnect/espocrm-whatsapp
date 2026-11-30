@@ -1,0 +1,9 @@
+.whatsapp-chat-panel {
+    height: 100%;
+    width: 100%;
+}
+.whatsapp-chat-panel iframe {
+    width: 100%;
+    height: calc(100vh - 60px);
+    border: none;
+}

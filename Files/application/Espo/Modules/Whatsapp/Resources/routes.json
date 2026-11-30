@@ -1,0 +1,20 @@
+[
+    {
+        "route": "/WhatsApp/action/webhook",
+        "method": "post",
+        "params": {
+            "controller": "WhatsApp",
+            "action": "webhook"
+        },
+        "noAuth": true
+    },
+    {
+        "route": "/WhatsApp/action/webhook",
+        "method": "get",
+        "params": {
+            "controller": "WhatsApp",
+            "action": "webhook"
+        },
+        "noAuth": true
+    }
+]
